@@ -1,0 +1,208 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Offer - Arah Infotech</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #edf2f8;
+            font-family: Arial, sans-serif;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            background: #12345a;
+            color: white;
+            padding: 22px 30px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .logo {
+            width: 75px;
+            height: 65px;
+            object-fit: contain;
+            background: white;
+            border-radius: 6px;
+            padding: 5px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            margin: 0 0 7px;
+        }
+
+        .header p {
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .form-content h2 {
+            color: #12345a;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2c65a0;
+            box-shadow: 0 0 0 2px #dceafa;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: -14px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #12345a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #245486;
+        }
+
+        @media(max-width: 500px) {
+            .header { padding: 18px; }
+            .form-content { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <img class="logo"
+             src="{% static 'offers/images/arah_logo.png' %}"
+             alt="Arah Infotech Logo">
+
+        <div>
+            <h1>ARAH INFOTECH PVT LTD</h1>
+            <p>Driven by Passion, Powered by Technology</p>
+        </div>
+    </div>
+
+    <div class="form-content">
+
+        <h2>Create New Offer Letter</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="candidate_name">Candidate Name</label>
+            <input
+                type="text"
+                id="candidate_name"
+                name="candidate_name"
+                required
+            >
+
+            <label for="candidate_email">Candidate Email</label>
+            <input
+                type="email"
+                id="candidate_email"
+                name="candidate_email"
+                required
+            >
+
+            <label for="job_title">Designation / Job Title</label>
+            <input
+                type="text"
+                id="job_title"
+                name="job_title"
+                value="Data Analyst"
+                required
+            >
+
+            <label for="company_name">Company Name</label>
+            <input
+                type="text"
+                id="company_name"
+                name="company_name"
+                value="Arah Infotech Pvt Ltd"
+                required
+            >
+
+            <label for="salary">Monthly Salary (INR)</label>
+            <input
+                type="number"
+                id="salary"
+                name="salary"
+                min="1"
+                step="0.01"
+                placeholder="Example: 40000"
+                required
+            >
+
+            <p class="hint">
+                Annual CTC will be calculated automatically as monthly salary × 12.
+            </p>
+
+            <label for="joining_date">Joining Date</label>
+            <input
+                type="date"
+                id="joining_date"
+                name="joining_date"
+                required
+            >
+
+            <button type="submit">Create Offer Letter</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

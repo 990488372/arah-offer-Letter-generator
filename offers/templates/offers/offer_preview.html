@@ -1,0 +1,328 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arah Infotech - Offer Letter</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #edf2f8;
+            font-family: Arial, sans-serif;
+            color: #263445;
+        }
+
+        .letter {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #12345a;
+            color: white;
+            padding: 25px 35px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .logo {
+            width: 90px;
+            height: 75px;
+            object-fit: contain;
+            background: white;
+            border-radius: 7px;
+            padding: 5px;
+        }
+
+        .company h1 {
+            font-size: 23px;
+            margin: 0 0 8px;
+        }
+
+        .company p {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .content {
+            padding: 35px;
+        }
+
+        .title {
+            text-align: center;
+            color: #12345a;
+            font-size: 26px;
+            margin: 0 0 25px;
+        }
+
+        .section-title {
+            color: #12345a;
+            font-size: 16px;
+            border-bottom: 2px solid #dce6f0;
+            padding-bottom: 9px;
+            margin-top: 28px;
+        }
+
+        .details {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .details td {
+            padding: 12px;
+            border: 1px solid #dce6f0;
+            font-size: 14px;
+        }
+
+        .details td:first-child {
+            width: 38%;
+            background: #eaf1f8;
+            font-weight: bold;
+            color: #12345a;
+        }
+
+        .salary-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .salary-table th {
+            background: #12345a;
+            color: white;
+            text-align: left;
+            padding: 13px;
+        }
+
+        .salary-table td {
+            border: 1px solid #dce6f0;
+            padding: 13px;
+        }
+
+        .salary-table tr:last-child {
+            background: #eaf1f8;
+            font-weight: bold;
+        }
+
+        .paragraph {
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .signature-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .signature-box {
+            border: 1px solid #dce6f0;
+            padding: 18px;
+            min-height: 160px;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 18px;
+            background: #f3f6fa;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .actions {
+            max-width: 850px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 20px;
+            background: #12345a;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .button.secondary {
+            background: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            .header { padding: 20px; }
+            .content { padding: 20px; }
+            .company h1 { font-size: 17px; }
+            .signature-section { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; }
+            .button { text-align: center; }
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .letter { box-shadow: none; }
+            .actions { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="letter">
+
+    <div class="header">
+        <img class="logo"
+             src="{% static 'offers/images/arah_logo.png' %}"
+             alt="Arah Infotech Logo">
+
+        <div class="company">
+            <h1>ARAH INFOTECH PVT LTD</h1>
+            <p>Driven by Passion, Powered by Technology</p>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <h2 class="title">EMPLOYMENT OFFER LETTER</h2>
+
+        <p><strong>Offer Date:</strong> {% now "d F Y" %}</p>
+
+        <p class="paragraph">
+            Dear <strong>{{ candidate.candidate_name }}</strong>,
+        </p>
+
+        <p class="paragraph">
+            We are pleased to extend this employment offer to you
+            at Arah Infotech Pvt Ltd. We look forward to welcoming
+            you to our team.
+        </p>
+
+        <h3 class="section-title">CANDIDATE DETAILS</h3>
+
+        <table class="details">
+            <tr>
+                <td>Candidate Name</td>
+                <td>{{ candidate.candidate_name }}</td>
+            </tr>
+            <tr>
+                <td>Email Address</td>
+                <td>{{ candidate.candidate_email }}</td>
+            </tr>
+            <tr>
+                <td>Designation</td>
+                <td>{{ candidate.job_title }}</td>
+            </tr>
+            <tr>
+                <td>Company</td>
+                <td>ARAH INFOTECH PVT LTD</td>
+            </tr>
+            <tr>
+                <td>Joining Date</td>
+                <td>{{ candidate.joining_date|date:"d F Y" }}</td>
+            </tr>
+        </table>
+
+        <h3 class="section-title">COMPENSATION DETAILS</h3>
+
+        <table class="salary-table">
+            <tr>
+                <th>Salary Description</th>
+                <th>Amount</th>
+            </tr>
+            <tr>
+                <td>Monthly Salary</td>
+                <td>₹{{ monthly_salary|floatformat:2 }}</td>
+            </tr>
+            <tr>
+                <td>Annual CTC</td>
+                <td>₹{{ annual_ctc|floatformat:2 }}</td>
+            </tr>
+        </table>
+
+        <p class="paragraph">
+            Annual CTC is calculated as monthly salary multiplied
+            by 12. The final compensation structure, benefits and
+            deductions are subject to HR confirmation.
+        </p>
+
+        <h3 class="section-title">EMPLOYMENT TERMS</h3>
+
+        <p class="paragraph">
+            1. Employment terms and conditions: To be confirmed by HR.
+        </p>
+        <p class="paragraph">
+            2. Probation period: To be specified by HR.
+        </p>
+        <p class="paragraph">
+            3. Notice period: To be specified by HR.
+        </p>
+        <p class="paragraph">
+            4. Work location and working arrangements: To be confirmed by HR.
+        </p>
+
+        <p class="paragraph">
+            Please review the offer details and confirm your acceptance
+            after the company-approved terms have been finalised.
+        </p>
+
+        <div class="signature-section">
+
+            <div class="signature-box">
+                <strong>For Arah Infotech Pvt Ltd</strong>
+                <br><br><br>
+                __________________________
+                <br>
+                Authorised HR Signature
+                <br>
+                Name: ____________________
+            </div>
+
+            <div class="signature-box">
+                <strong>Candidate Acceptance</strong>
+                <br><br><br>
+                __________________________
+                <br>
+                Candidate Signature
+                <br>
+                Date: ____________________
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Arah Infotech Pvt Ltd | Driven by Passion, Powered by Technology
+    </div>
+
+</div>
+
+<div class="actions">
+    <a class="button secondary"
+       href="{% url 'candidate_list' %}">
+       Back to Candidate List
+    </a>
+
+    <a class="button"
+       href="{% url 'download_offer_pdf' candidate.id %}">
+       Download Offer Letter PDF
+    </a>
+</div>
+
+</body>
+</html>

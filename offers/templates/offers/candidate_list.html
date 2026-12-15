@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Candidate List</title>
+</head>
+<body>
+
+    <h1>Saved Candidates</h1>
+
+    {% for candidate in candidates %}
+        <p>Candidate Name: {{ candidate.candidate_name }}</p>
+        <p>Email: {{ candidate.candidate_email }}</p>
+        <p>Job Title: {{ candidate.job_title }}</p>
+        <p>Company: {{ candidate.company_name }}</p>
+        <p>Salary: {{ candidate.salary }}</p>
+        <p>Joining Date: {{ candidate.joining_date }}</p>
+        <a href="{% url 'offer_preview' candidate.id %}">
+            View Offer Letter
+        </a>
+        <hr>
+    {% empty %}
+        <p>No candidates found.</p>
+    {% endfor %}
+
+    <a href="{% url 'create_offer' %}">Create Another Offer</a>
+
+</body>
+</html>
